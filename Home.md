@@ -12,6 +12,7 @@ The Datasource suite is a collection of types that work with any data source sup
 
 ## Quick Example
 
+```lasso
 	// Connect to a data source
 	datasource(::database.table)
 
@@ -22,6 +23,7 @@ The Datasource suite is a collection of types that work with any data source sup
 	with row in ds(::store.products)->all->rows do {
 	   #row(::column)
 	}
+```
 
 ## Package contents
 
