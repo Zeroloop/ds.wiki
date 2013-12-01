@@ -4,7 +4,7 @@ Active Statements do not invoke the data source until they are either queried or
 
 The below chart measures statement construction time, select represents active_statements. 
 
-###Select Statement Constructor — select_statement
+##Select Statements — select_statement
 
 The select_statement constructor allows you compose SELECT SQL statements. It can be called via ds with either the ->select or the ->where methods.
 
@@ -82,7 +82,7 @@ in an OOP fashion.
 		#product // ::product type where status = 1
 	}
 
-##Update Statement Constructor — update_statement
+##Update Statements — update_statement
 
 You can update multiple rows and generate UPDATE SQL statements with this constructor.
 
@@ -99,7 +99,7 @@ Methods that invoke the data source
 ####-> affected
 ####-> invoke
 
-##Insert Statement Constructor — insert_statement
+##Insert Statements — insert_statement
 
 The insert_statement contrustructor allows you compose INSERT statements. The advantage they provide is the ability to insert multiple rows sourced from different data types. They support automatic batch inserting and duplicate key handling with MySQL.
 
