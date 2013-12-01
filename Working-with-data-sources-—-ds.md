@@ -80,7 +80,7 @@ local(store_ds) = ds(::store.products)
 You can reference alternative tables via the ->table(::tag) method — it returns a reference to the `ds` making all of the standard methods applicable to that table:
 
 ```lasso
-with row in store_ds->table(::users)->all->rows do {
+with row in store_ds->table(::users)->allrows do {
     // do something with each user
 }
 ```
