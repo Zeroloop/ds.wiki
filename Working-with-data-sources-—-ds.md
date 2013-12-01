@@ -1,4 +1,4 @@
-The primary component of Datasource is the `ds` type, this is used to connect to and interact with data sources or used to define datasource connections.
+The primary component of Datasource is the `ds` type, this is used to connect to and interact with data sources or used to define datasource connections. `ds` types can be stored and worked with as locals or defined for convenient reuse.
 
 ###  Connecting to a data source
 
@@ -30,14 +30,15 @@ ds(
   -host = '127.0.0.1',
   -database = 'database',
   -table = 'table',
-  -username = 'username', -password = 'password'
+  -username = 'username', 
+  -password = 'password'
 )
 ```
 
 The full list of natively supported -params and defaults are:
 
 ```lasso
-	-datasource::string='mysqlds',
+	-datasource::string='mysqlds'
 	-database::string=''
 	-table::string=''
 	-keycolumn::string='id'
@@ -52,7 +53,7 @@ The full list of natively supported -params and defaults are:
 	-maxrows::integer=50
 ```
 
-###  Defining `ds` connections
+###  Defining ds connections
 
 As opposed to specifying the connection details for each call, it makes sense to define `ds` connections for reuse. If a table is specified then this becomes the default table for the data source.
 
@@ -64,11 +65,11 @@ This approach allows you to manage all of your connections within a single file 
 
 ```lasso
 with row in store_ds->all->rows do {
-	// do something with each #row
+    // do something with each #row
 }
 ```
 
-You can also assign it to a local to work with:
+You can also assign `ds` to a local to work with:
 
 ```lasso
 	local(store_ds) = ds(::store.products)
@@ -84,7 +85,7 @@ with row in store_ds->table(::users)->all->rows do {
 }
 ```
 
-There's also no harm in stacking multiple `ds` definitions like so:
+You can also stack multiple `ds` definitions (effectively leveraging other connection details):
 
 ```lasso
 define store_ds   => ds(::store.products)
@@ -110,6 +111,24 @@ Or like this:
 	   -table = 'products',
 	   -keycolumn = 'guid'
 	)
+
+###  Specifying max rows
+
+By default the number of rows returned is 50, you can can specify the maximum number of rows on a connection level like so:
+
+```lasso
+define myds => ds(::store.products)->maxrows(1000)
+```
+
+Or like this:
+
+	ds(
+	   -database = 'store',
+	   -table = 'products',
+	   -maxrows = 1000
+	)
+
+Alternatively the various search methods often allow for a maxrows parameter.
 
 ###  Searching the data source
 
@@ -214,15 +233,15 @@ The most straightforward way of modifying rows is either via rows themselves, wi
 
 Update the specified row and table with the supplied data:
 
-` ->  updaterow(data::map / array,key::integer)`  
-` ->  updaterow(data::map / array,key::string)`  
-` ->  updaterow(data::map / array,key::pair)`  
+` ->  updaterow(data::map,key::integer)`  
+` ->  updaterow(data::map,key::string)`  
+` ->  updaterow(data::map,key::pair)`  
 
 Update the specified row and table with the supplied data:
 
-` ->  updaterow(intable::tag,data::map / array,key::integer)`  
-` ->  updaterow(intable::tag,data::map / array,key::string)`  
-` ->  updaterow(intable::tag,data::map / array,key::pair)`  
+` ->  updaterow(intable::tag,data::map,key::integer)`  
+` ->  updaterow(intable::tag,data::map,key::string)`  
+` ->  updaterow(intable::tag,data::map,key::pair)`  
 
 ### Add a row
 Add a row to the current table:

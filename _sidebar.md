@@ -6,6 +6,7 @@
 	* [Defining connections](Working-with-data-sources-—-ds#defining-ds-connections)
 	* [Specifying tables](Working-with-data-sources-—-ds#specifying-tables)
 	* [Specifying key columns](Working-with-data-sources-—-ds#specifying-key-columns)
+	* [Specifying max rows](Working-with-data-sources-—-ds#specifying-max-rows)
 	* [Searching the data source](Working-with-data-sources-—-ds#searching-the-data-source)
 	* [Retrieve rows via key values](Working-with-data-sources-—-ds#retrieving-rows-using-key-values)
 	* [Modifying the data source](Working-with-data-sources-—-ds#modifying-the-data-source)
