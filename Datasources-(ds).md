@@ -56,7 +56,7 @@ The full list of natively supported -params and defaults are:
 
 Datasource supports classic inlines in two ways. 
 
-Inline query syntax. 
+#### Inline query syntax. 
 Firstly, classic inline commands are supported — so substituting inline with dsinline will allow you to take advantage of connection pooling and faster host lookups:
 
 ```lasso
@@ -68,7 +68,7 @@ dsinline(
 ) => {...}
 ```
 
-Result handler.
+#### Result handler.
 Secondly, if you prefer to use inline for the database connection then you can still leverage the result handler to work with the results.
 
 ```lasso
