@@ -1,4 +1,4 @@
-The primary component of Datasource is the ds type, this is used to connect to and interact with data sources.
+The primary component of Datasource is the `ds` type, this is used to connect to and interact with data sources or used to define datasource connections.
 
 ###  Connecting to a data source
 
@@ -83,7 +83,7 @@ Using ds in either manner will lead to improvements — more so when combined. T
 
 ###  Making ds connections convenient
 
-As opposed to specifying the connection details for each call, it makes sense to define ds connections for reuse. If a table is specified then this becomes the default table for the data source.
+As opposed to specifying the connection details for each call, it makes sense to define `ds` connections for reuse. If a table is specified then this becomes the default table for the data source.
 
 ```lasso
 define store_ds => ds(::store.products)
@@ -142,7 +142,7 @@ Or like this:
 
 ###  Searching the data source
 
-The following methods invoke the data source and stores the results internally within Datasource. They also return a self reference allowing chainability and convenient querying of the ds type.
+The following methods invoke the data source and stores the results internally within Datasource. They also return a self reference allowing chainability and convenient querying of the `ds` type.
 
 ####-> sql(statement::string,max::integer=50)::ds
 Execute the specified sql statement/s — if the string contains multiple SQL statements multiple result sets are stored. Multiple result sets can be accessed via the ->results method. By default ->rows returns the rows from the first result set.
