@@ -117,7 +117,7 @@ Or like this:
 By default the number of rows returned is 50, you can can specify the maximum number of rows on a connection level like so:
 
 ```lasso
-define myds => ds(::store.products)->maxrows(1000)
+define product_ds => ds(::store.products)->maxrows(1000)
 ```
 
 Or like this:
@@ -150,17 +150,17 @@ with row in product_ds->sql(`
 Once working with rows you can also use Lasso's query syntax:
 
 ```lasso
-	with row in product_ds->sql(...)->rows
-	where #row(::name) >> 'example' do {
-		// do something with #row
-	}
+with row in product_ds->sql(...)->rows
+where #row(::name) >> 'example' do {
+    // do something with #row
+}
 ```
 
 ####-> search(...)::ds
 This allows for search input using classic inline parameters.
 
-####-> all(max::integer=-1)::ds
-Finds all rows from the table limited.
+####-> all::ds, all(maxrows::integer), 
+Finds all rows in the table (max rows defaults to all rows).
 
 ###  Methods that return rows
 
@@ -169,8 +169,21 @@ The following invoke the data source and return a static array containing the fo
 ####-> findrows(...)::staticarray
 This allows for search input using classic inline parameters using classic inline parameters.
 
+```lasso
+with row in product_ds->findrows(
+    'brand' = 'example'
+) do {
+    // do something with rows matching 'example'
+}
+```
 ####-> allrows(max::integer=-1)::staticarray
 Returns all rows from the table limited to all rows by default.
+
+```lasso
+with row in product_ds->allrows(100) do {
+    // do something with 100 rows
+}
+```
 
 ###  Methods that return active_statements.
 
