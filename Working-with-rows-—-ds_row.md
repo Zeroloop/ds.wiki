@@ -1,4 +1,4 @@
-Each returned row is wrapped within ds_row, a map like data type designed to allow you to work with row data in a fast convenient fashion. Each ds_row represents a row in the data source.
+Each returned row is wrapped within `ds_row`, a map like data type designed to allow you to work with row data in a fast convenient fashion. Each `ds_row` represents a row in the data source.
 
 ###Accessing row data
 
@@ -44,7 +44,7 @@ Return the rows key columns and values (useful if multiple key columns)
 
 ### Modifying internal data
 
-The below methods can be used to modify the ds_row internal data. None of these methods affect the data source, although it is useful to be able work with a row as if it was a map or similar.
+The below methods can be used to modify the `ds_row` internal data. None of these methods affect the data source, although it is useful to be able work with a row as if it was a map or similar.
 
 ####-> find(column) = value, get(column) = value
 Set the specified column
