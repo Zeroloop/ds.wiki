@@ -2,7 +2,7 @@ The primary component of Datasource is the `ds` type, this is used to connect to
 
 ###  Connecting to a data source
 
-When using ds to connect to a data source there are a number of approaches you can take. 
+When using `ds` to connect to a data source there are a number of approaches you can take. 
 The most convenient way is with the below signature which leverages Lasso Admin and the configuration specified there:
 
 ```lasso
@@ -79,9 +79,9 @@ inline(...) => {
 }
 ```
 
-Using ds in either manner will lead to improvements — more so when combined. The degree of improvements depend the number of columns and rows you're working with and the response time of the data source.
+Using `ds` in either manner will lead to improvements — more so when combined. The degree of improvements depend the number of columns and rows you're working with and the response time of the data source.
 
-###  Making ds connections convenient
+###  Making `ds` connections convenient
 
 As opposed to specifying the connection details for each call, it makes sense to define `ds` connections for reuse. If a table is specified then this becomes the default table for the data source.
 
@@ -89,7 +89,7 @@ As opposed to specifying the connection details for each call, it makes sense to
 define store_ds => ds(::store.products)
 ```
 
-This approach allows you to manage all of your connections within a single file independent of Lasso Admin and the current Lasso Instance. From then on you can reference the ds anywhere in your code:
+This approach allows you to manage all of your connections within a single file independent of Lasso Admin and the current Lasso Instance. From then on you can reference the `ds` anywhere in your code:
 
 ```lasso
 with row in store_ds->all->rows do {
@@ -105,7 +105,7 @@ You can also assign it to a local to work with:
 
 ###  Specifying tables
 
-You can reference alternative tables via the ->table(::tag) method — it returns a reference to the ds making all of the standard methods applicable to that table:
+You can reference alternative tables via the ->table(::tag) method — it returns a reference to the `ds` making all of the standard methods applicable to that table:
 
 ```lasso
 with row in store_ds->table(::users)->all->rows do {
@@ -113,7 +113,7 @@ with row in store_ds->table(::users)->all->rows do {
 }
 ```
 
-There's also no harm in stacking multiple ds definitions like so:
+There's also no harm in stacking multiple `ds` definitions like so:
 
 ```lasso
 define store_ds   => ds(::store.products)
@@ -200,7 +200,7 @@ product_ds->select(::id,::description)->where('brand' = 'example')
 
 ###  Retrieving rows using key values
 
-By default ds assumes that the key column is id. This can be overridden by providing a pair to ->getrow or by specifying -keycolumn or ->keycolumn(::thecolumn)when defining the ds.
+By default `ds` assumes that the key column is id. This can be overridden by providing a pair to ->getrow or by specifying -keycolumn or ->keycolumn(::thecolumn)when defining the ds.
 
 ###  Get single row matching key value
 
