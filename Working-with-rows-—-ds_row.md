@@ -1,6 +1,6 @@
 Each returned row is wrapped within ds_row, a map like data type designed to allow you to work with row data in a fast convenient fashion. Each ds_row represents a row in the data source.
 
-##Accessing row data
+###Accessing row data
 
 (column::tag), find(column::tag), find(column::string)
 Return the value of the specified column:
@@ -22,7 +22,7 @@ Returns row data as an map.
 ####-> asarray
 Returns row data as an array
 
-##Accessing data source information
+### Accessing data source information
 
 ####-> database
 Database name the row belongs to.
@@ -42,7 +42,7 @@ Return the rows key value
 ####-> keyvalues
 Return the rows key columns and values (useful if multiple key columns)
 
-##Modifying internal data
+### Modifying internal data
 
 The below methods can be used to modify the ds_row internal data. None of these methods affect the data source, although it is useful to be able work with a row as if it was a map or similar.
 
@@ -58,7 +58,7 @@ Returns a map of any modified values.
 ####-> keys
 Returns list of modified keys.
 
-## Modifying the data source
+###  Modifying the data source
 
 The ds_row type provides a number of methods that directly modify the row at the data source although generally it's more flexible and efficient to update rows with active_statements.
 
@@ -75,4 +75,4 @@ Updates internal data and writes specified value to the data source.
 Write any modified values to the data source.
 
 ####-> delete
-Delete the row from the data source.
+Delete the row from the data source.
