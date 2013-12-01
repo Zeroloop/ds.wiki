@@ -7,7 +7,7 @@
 	* [Specifying tables](Working-with-data-sources-—-ds#specifying-tables)
 	* [Specifying key columns](Working-with-data-sources-—-ds#specifying-key-columns)
 	* [Searching the data source](Working-with-data-sources-—-ds#searching-the-data-source)
-	* [Retrieving rows using key values](Working-with-data-sources-—-ds#retrieving-rows-using-key-values)
+	* [Get rows using key values](Working-with-data-sources-—-ds#retrieving-rows-using-key-values)
 	* [Modifying the data source](Working-with-data-sources-—-ds#modifying-the-data-source)
 * [Working with result sets](Working-with-results-—-ds_result)
 * [Working with rows](Working-with-rows-—-ds_row)
