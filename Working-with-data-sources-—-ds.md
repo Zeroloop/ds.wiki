@@ -244,7 +244,7 @@ The most straightforward way of modifying rows is either via rows themselves, wi
 
 ###  Update a row
 
-Update the specified row and table with the supplied data:
+Update the specified row in the current table with the supplied data:
 
 ` ->  updaterow(data::map,key::integer)`  
 ` ->  updaterow(data::map,key::string)`  
