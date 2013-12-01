@@ -1,6 +1,6 @@
-Each result set returned by the data source is encapsulated by the ds_result type. The ds_result type provides access to information about the the result set and rows returned by the data source. 
+Each result set returned by the data source is encapsulated by the `ds_result` type. The `ds_result` type provides access to information about the the result set and rows returned by the data source. 
 
-Typically when a data source is invoked one ds_result is generated. For convenience ds replicates most of the methods ds_result provides and directs them to the most recent ds_result. 
+Typically when a data source is invoked one ds_result is generated. For convenience `ds` replicates most of the methods `ds_result` provides and directs them to the most recent `ds_result`. 
 
 Once invoked, the ds type can be queried directly as by default any ds_result sets are iterated:
 
