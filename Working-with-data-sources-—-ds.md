@@ -240,7 +240,7 @@ You can retrieve multiple rows matching the supplied key values. A staticarray i
 
 ###  Modifying the data source
 
-The most straightforward way of modifying rows is either via rows themselves, with activerow or an update_statement — all of which are outlined later in this document. It more convenient to work directly with ds_row and activerow which leverage these methods.
+The most straightforward way of modifying rows is either via rows themselves, with `ds_row`, `activerow` or an `update_statement` — all of which are outlined later in this document. It is more productive to work directly with `ds_row` and `activerow` which leverage the below methods.
 
 ###  Update a row
 
