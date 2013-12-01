@@ -72,7 +72,7 @@ with row in store_ds->all->rows do {
 You can also assign `ds` to a local to work with:
 
 ```lasso
-	local(store_ds) = ds(::store.products)
+local(store_ds) = ds(::store.products)
 ```
 
 ###  Specifying tables
@@ -81,7 +81,7 @@ You can reference alternative tables via the ->table(::tag) method — it return
 
 ```lasso
 with row in store_ds->table(::users)->all->rows do {
-	// do something with each user
+    // do something with each user
 }
 ```
 
@@ -139,11 +139,11 @@ Execute the specified sql statement/s — if the string contains multiple SQL st
 
 ```lasso
 with row in product_ds->sql(`
-	SELECT *
-	FROM products 
-	WHERE brand = "example"
+    SELECT *
+    FROM products 
+    WHERE brand = "example"
 `)->rows do {
-	// do something with #row
+    // do something with #row
 }
 ```
 
