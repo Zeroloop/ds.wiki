@@ -1,12 +1,10 @@
-#Active Statements
-
 Active statements allow you to construct and modify SQL statements on the fly. When tied to a ds connection these statements can be invoked at the results worked with. These are only compatible to data sources supporting SQL statements.
 
 Active Statements do not invoke the data source until they are either queried or invoked with a given block of code. This means they are extremely efficient and flexible by being reusable.
 
 The below chart measures statement construction time, select represents active_statements. 
 
-##Select Statement Constructor — select_statement
+###Select Statement Constructor — select_statement
 
 The select_statement constructor allows you compose SELECT SQL statements. It can be called via ds with either the ->select or the ->where methods.
 
