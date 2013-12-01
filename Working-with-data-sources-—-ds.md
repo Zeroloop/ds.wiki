@@ -159,7 +159,7 @@ where #row(::name) >> 'example' do {
 ####-> search(...)::ds
 This allows for search input using classic inline parameters.
 
-####-> all::ds, all(maxrows::integer), 
+####-> all::ds, all(maxrows::integer) 
 Finds all rows in the table (max rows defaults to all rows).
 
 ###  Methods that return rows
@@ -176,9 +176,9 @@ with row in product_ds->findrows(
     // do something with rows matching 'example'
 }
 ```
-####-> allrows(max::integer=-1)::staticarray
-Returns all rows from the table limited to all rows by default.
 
+####-> allrows(maxrows::integer)::staticarray
+Returns all rows from the table (max rows defaults to all rows).
 ```lasso
 with row in product_ds->allrows(100) do {
     // do something with 100 rows
@@ -187,14 +187,14 @@ with row in product_ds->allrows(100) do {
 
 ###  Methods that return active_statements.
 
-####-> where(equals::pair,,..), where(query::string,...)
+####-> where(equals::pair, ...), where(query::string, ...)
 Initialises the select_statement constructor — see the relevant portion of this document.
 
 ```lasso
 product_ds->where('brand' = 'example')
 product_ds->where('brand LIKE "example"')
 ```
-####-> select(column::tag,column::tag,..), select(columns::trait_foreach)
+####-> select(column::tag,column::tag, ...), select(columns::trait_foreach)
 Also, initialises the select_statement constructor — see the relevant portion of this document.
 
 ```lasso
@@ -227,8 +227,8 @@ Return the first (and typically only) row matching the supplied key value:
 
 You can retrieve multiple rows matching the supplied key values. A staticarray is returned containing any matched rows. If it is empty no rows were matched.
 
-` -> getrows(keyvalue::integer,...)::staticarray`  
-` -> getrows(keyvalue::string,...)::staticarray`  
+` -> getrows(keyvalue::integer, ...)::staticarray`  
+` -> getrows(keyvalue::string, ...)::staticarray`  
 ` -> getrows(keyvalues::trait_foreach)::staticarray`  
 
 	// Get rows with id of 1, 2 or 3
@@ -273,8 +273,8 @@ Add a row to the current table:
 
 Add a row to the specified table:
 
-` -> addrow(totable::string,data::map / array)`  
-` -> addrow(totable::tag,data::map / array)`  
+` -> addrow(totable::string,data::map)`  
+` -> addrow(totable::tag,data::map)`  
 
 ```lasso
 #ds->addrow(::toThisTable
@@ -299,7 +299,7 @@ Delete the specified row from the current table:
 
 ` -> deleterow(key::integer)`  
 ` -> deleterow(key::string)`  
-` -> deleterow(key::pair,...)`  
+` -> deleterow(key::pair, ...)`  
 
 ```lasso
 // Using an integer keyvalue (default key column id) 
