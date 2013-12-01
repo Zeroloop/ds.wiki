@@ -177,9 +177,9 @@ By default `ds` assumes that the key column is id. This can be overridden by pro
 
 Return the first (and typically only) row matching the supplied key value:
 
-####-> getrow(keyvalue::integer)::ds_row or ::void
-####-> getrow(keyvalue::string)::ds_row or ::void 
-####-> getrow(keyvalue::pair)::ds_row or ::void
+` -> getrow(keyvalue::integer)::ds_row or ::void`  
+` -> getrow(keyvalue::string)::ds_row or ::void`  
+` -> getrow(keyvalue::pair)::ds_row or ::void`  
 
 ```lasso
 	// Get one row with an id of 3
@@ -195,9 +195,9 @@ Return the first (and typically only) row matching the supplied key value:
 
 You can retrieve multiple rows matching the supplied key values. A staticarray is returned containing any matched rows. If it is empty no rows were matched.
 
-####-> getrows(keyvalue::integer,...)::staticarray
-####-> getrows(keyvalue::string,...)::staticarray
-####-> getrows(keyvalues::trait_foreach)::staticarray
+` -> getrows(keyvalue::integer,...)::staticarray`  
+` -> getrows(keyvalue::string,...)::staticarray`  
+` -> getrows(keyvalues::trait_foreach)::staticarray`  
 
 	// Get rows with id of 1, 2 or 3
 	local(rows) = ds(::store.users)->getrows(1,2,3)
@@ -210,19 +210,19 @@ You can retrieve multiple rows matching the supplied key values. A staticarray i
 
 The most straightforward way of modifying rows is either via rows themselves, with activerow or an update_statement — all of which are outlined later in this document. It more convenient to work directly with ds_row and activerow which leverage these methods.
 
-###  Update row
+###  Update a row
 
-####-> updaterow(data::map / array,key::integer)
-####-> updaterow(data::map / array,key::string)
-####-> updaterow(data::map / array,key::pair)
+Update the specified row and table with the supplied data:
 
-###  Update the specified row and table with the supplied data.
+` ->  updaterow(data::map / array,key::integer)`  
+` ->  updaterow(data::map / array,key::string)`  
+` ->  updaterow(data::map / array,key::pair)`  
 
-####-> updaterow(intable::tag,data::map / array,key::integer)
-####-> updaterow(intable::tag,data::map / array,key::string)
-####-> updaterow(intable::tag,data::map / array,key::pair)
+Update the specified row and table with the supplied data:
 
-Update the specified row and table with the supplied data.
+` ->  updaterow(intable::tag,data::map / array,key::integer)`  
+` ->  updaterow(intable::tag,data::map / array,key::string)`  
+` ->  updaterow(intable::tag,data::map / array,key::pair)`  
 
 ### Add a row
 Add a row to the current table:
