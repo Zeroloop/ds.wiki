@@ -74,7 +74,7 @@ ds_result sets can also be accessed and stored by calling '->results'.
 
 ### Result set helper
 
-When ds is provided a capture in a similar fashion to inline the result helper returns either the current ds_result or a specified `ds_result` if multiple result sets are available. Simply call result within the supplied capture like so:
+When `ds` is provided a capture in a similar fashion to `inline` the result helper returns either the current `ds_result` or a specified `ds_result` if multiple result sets are available. Simply call result within the supplied capture like so:
 
 ```lasso
 	ds(::store.products)->all => {
