@@ -224,26 +224,69 @@ The most straightforward way of modifying rows is either via rows themselves, wi
 
 Update the specified row and table with the supplied data.
 
-### Add row
+### Add a row
+Add a row to the current table:
 
-####-> addrow(p::pair,p2::pair,...)
-####-> addrow(p::map)
+` -> addrow(p::pair,p2::pair,...)`  
+` -> addrow(p::map)`  
 
-Add a row to the current table.
+```lasso
+#ds->addrow(
+    map(
+        'columnA' = 'this',
+        'colimnB' = 'that'
+    )
+)
+```
 
-####-> addrow(totable::string,data::map / array)
-####-> addrow(totable::tag,data::map / array)
+Add a row to the specified table:
 
-Add a row to the specified table.
+` -> addrow(totable::string,data::map / array)`  
+` -> addrow(totable::tag,data::map / array)`  
 
-### Delete row
+```lasso
+#ds->addrow(::toThisTable
+    map(
+        'columnA' = 'this',
+        'colimnB' = 'that'
+    )
+)
+```
 
-####-> deleterow(key::integer)
-####-> deleterow(key::string)
-####-> deleterow(key::pair,...)
+```lasso
+#ds->addrow('toThisTable'
+    map(
+        'columnA' = 'this',
+        'colimnB' = 'that'
+    )
+)
+```
 
-Delete the specified row from the current table.
+### Delete a row
+Delete the specified row from the current table:
 
-####-> deleterow(fromtable::tag,key::integer), deletefrom…
+` -> deleterow(key::integer)`  
+` -> deleterow(key::string)`  
+` -> deleterow(key::pair,...)`  
 
-Delete the specified row from the specified table.
+```lasso
+// Using an integer keyvalue (default key column id) 
+#ds->deleterow(1)
+
+// Using a pair to specify an alternative key column
+#ds->deleterow('uuid' = 'EE47590C-A1BA-4639-BAB8-EE8019E7D2DD')
+```
+
+Delete the specified row from the specified table:
+
+` -> deleterow(fromtable::tag,key::integer)`  
+` -> deleterow(fromtable::tag,key::string)`  
+` -> deleterow(fromtable::tag,key::pair)`  
+
+```lasso
+// Using an integer keyvalue (default key column id) 
+#ds->deleterow('fromThisTable',1)
+
+// Using a pair to specify an alternative key column
+#ds->deleterow('fromThisTable','uuid' = 'EE47590C-A1BA-4639-BAB8-EE8019E7D2DD')
+```
