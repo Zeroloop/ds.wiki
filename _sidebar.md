@@ -1,6 +1,6 @@
 * [Introduction](/zeroloop/ds/wiki/Introduction)
 * [Installation](/zeroloop/ds/wiki/Home)
-* [Datasources — ds](/zeroloop/ds/wiki/Datasources)
+* [Datasources — ds](/zeroloop/ds/wiki/Working-with-data-sources-—-ds)
 * [Result sets — ds_result](Working-with-results-—-ds_result)
 * [Rows — ds_row](Working-with-rows-—-ds_row)
 * [Active Row](/zeroloop/ds/wiki/Active-Row)
