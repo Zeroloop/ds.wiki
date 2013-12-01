@@ -2,7 +2,7 @@ Each result set returned by the data source is encapsulated by the `ds_result` t
 
 Typically when a data source is invoked one ds_result is generated. For convenience `ds` replicates most of the methods `ds_result` provides and directs them to the most recent `ds_result`. 
 
-Once invoked, the ds type can be queried directly as by default any ds_result sets are iterated:
+Once invoked, the ds type can be queried directly as by default any `ds_result` sets are iterated:
 
 ```lasso
 	with result in my_ds->sql('
@@ -30,7 +30,7 @@ Returns the result sets number within the current set.
 Accessing result set rows
 
 ####-> rows::staticarray
-Returns staticarray containing the ::ds_rows returned by the data source.
+Returns staticarray containing the ds_rows returned by the data source.
 
 ####-> rows(astype::tag)::staticarray
 Returns staticarray containing the specified type created with each ds_row — this is a really fast efficient approach to OOP (the overhead is minimal).
@@ -57,7 +57,7 @@ However some data sources can generate multiple ds_result sets depending on the 
 	}
 ```
 
-ds_result sets can also be accessed and stored by calling ->results. 
+ds_result sets can also be accessed and stored by calling '->results'. 
 
 ```lasso
 	local(
@@ -74,7 +74,7 @@ ds_result sets can also be accessed and stored by calling ->results.
 
 ### Result set helper
 
-When ds is provided a capture in a similar fashion to inline the result helper returns either the current ds_result or a specified ds_result if multiple result sets are available. Simply call result within the supplied capture like so:
+When ds is provided a capture in a similar fashion to inline the result helper returns either the current ds_result or a specified `ds_result` if multiple result sets are available. Simply call result within the supplied capture like so:
 
 ```lasso
 	ds(::store.products)->all => {
@@ -88,7 +88,7 @@ When ds is provided a capture in a similar fashion to inline the result helper r
 	}
 ```
 
-Specific ds_result sets can retrieved by the helper by specifying an integer:
+Specific `ds_result` sets can retrieved by the helper by specifying an integer:
 
 ```lasso
 	ds(::store.products)->sql('
