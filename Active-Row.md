@@ -53,7 +53,7 @@ Data can be accessed in the same fashion as `ds_row` with the added benefit of b
 
 Return the value of the specified column:
 
-`#row(column::tag)`  
+`(column::tag)`  
 `-> find(column::tag)`  
 `-> find(column::string)`  
 
