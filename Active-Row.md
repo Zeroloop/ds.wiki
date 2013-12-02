@@ -73,11 +73,10 @@ public lastname  => .find('user_lastname') // also valid
 ```
 
 Bringing it all together:
-```
-public qty => .find(::item_qty)
-public price => .find(::item_price)
-public subtotal => .price * .qty
-```
+
+	public qty => .find(::item_qty)
+	public price => .find(::item_price)
+	public subtotal => .price * .qty
 
 ##Modifying row data — activerow
 
@@ -93,13 +92,34 @@ Updates internal data and writes to data source.
 
 ```lasso
 #activerow->update(::price = 9.95, ::qty = 3)
-```
 
+// Or
+#activerow->update(
+    map(
+        'price' = 9.95, 
+        'qty' = 3
+    )
+)
+```
 ####-> (column::tag) = value, ->(column::string) = value 
 Updates internal data and writes specified value to the data source.
 
+```lasso
+#activerow(::mycol) = 'Value'
+#activerow('mycol') = 'Value'
+```
+
 ####-> set(column = value), set(column::tag) = value, set(column::string) = value 
 Updates internal data and writes specified value to the data source.
+
+```lasso
+// These all have the same effect
+#activerow->set(::mycol) = 'Value'
+#activerow->set(::mycol = 'Value')
+
+#activerow->set('mycol') = 'Value'
+#activerow->set('mycol' = 'Value')
+```
 
 ####-> create
 Creates new row in the data source and assigns the newly created row to the type.
