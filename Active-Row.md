@@ -51,8 +51,11 @@ When .table is blank activerow will use the types name suffixed with "s" as the 
 
 Data can be accessed in the same fashion as `ds_row` with the added benefit of being able leverage your own methods defined in your types. This allows you to format the data in a particular way or create another accessor for the data.
 
-(column::tag), find(column::tag), find(column::string)
 Return the value of the specified column:
+
+`#row(column::tag)`  
+`-> find(column::tag)`  
+`-> find(column::string)`  
 
 ```lasso
 #activerow(::mycolumn)
