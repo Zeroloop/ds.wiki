@@ -83,14 +83,19 @@ Bringing it all together:
 
 ##Modifying row data — activerow
 
-####-> updatedata(data::trait_foreachpair), updatedata(p::pair,...)
+####-> updatedata
+`-> updatedata(data::trait_foreachpair)`  
+`-> updatedata(p::pair,...)`  
 Update internal data only — does not write to data source.
 
 ```lasso
 #activerow->updatedata(map('price' = 9.95, 'qty' = 3))
 ```
 
-####-> update(data::trait_foreachpair), update(p::pair,...)
+####-> update
+`-> update(data::trait_foreachpair)`  
+`-> update(p::pair,...)`  
+
 Updates internal data and writes to data source.
 
 ```lasso
@@ -104,7 +109,7 @@ Updates internal data and writes to data source.
     )
 )
 ```
-####-> (column::tag) = value, ->(column::string) = value 
+####(column::tag) = value, (column::string) = value 
 Updates internal data and writes specified value to the data source.
 
 ```lasso
@@ -112,15 +117,20 @@ Updates internal data and writes specified value to the data source.
 #activerow('mycol') = 'Value'
 ```
 
-####-> set(column = value), set(column::tag) = value, set(column::string) = value 
-Updates internal data and writes specified value to the data source.
+####-> set 
+`-> set(column = value)`  
+`-> set(column::tag) = value`  
+`-> set(column::string) = value`  
+ 
+Update internal data and writes specified value to the data source.
 
 ```lasso
 // These all have the same effect
 #activerow->set(::mycol) = 'Value'
-#activerow->set(::mycol = 'Value')
-
 #activerow->set('mycol') = 'Value'
+
+// Supplied as a pair
+#activerow->set(::mycol = 'Value')
 #activerow->set('mycol' = 'Value')
 ```
 
