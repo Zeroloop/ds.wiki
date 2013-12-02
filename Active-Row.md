@@ -20,9 +20,9 @@ This allows you to work with your own type definitions in an OOP fashion with mi
 
 The `activerow` type can be created with the following creators:
 
-####-> oncreate(row::ds_row)
-####-> oncreate(keyvalue,::database.table)
-####-> oncreate(keyvalue,ds::ds)
+`-> oncreate(row::ds_row)`  
+`-> oncreate(keyvalue,::database.table)`  
+`-> oncreate(keyvalue,ds::ds)`  
 
 Alternatively, the subtype should provide either the database name or `ds` definition via .database 
 and .ds respectively. When using either approach you can also specify the table with .table
