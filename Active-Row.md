@@ -11,7 +11,7 @@ Rows returned from `ds` can be cast as `activerow` types (or other types based o
 Or:
 
 ```lasso
-	with row in #ds->rows(::mytype) do { // mytype inherits activerow
+	with row in #ds->rows(::product) do { // product inherits from activerow
 	    #row->isa(::activerow) // true
 	}
 ```
