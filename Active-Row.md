@@ -1,22 +1,30 @@
-activerow is a hybrid implementation of the Active Record design pattern. Unlike ds_row which typically represents an existing row, activerow may not yet exist as a row in the data source. It is designed to be the parent type for your own types and expands on the functionality of ds_row. 
+`activerow` is a hybrid implementation of the Active Record design pattern. Unlike `ds_row` which typically represents an existing row, `activerow` may not yet exist as a row in the data source. It is designed to be the parent type for your own types and expands on the functionality of `ds_row`. 
 
-Rows returned from ds can be cast as activerows (or other types based on it) like so:
+Rows returned from `ds` can be cast as `activerow` types (or other types based on it) like so:
 
 ```lasso
-	with row in product_ds->rows(::activerow) do { 
+	with row #ds->rows(::activerow) do { 
+	    #row->isa(::activerow) // true
+	}
+```
+
+Or:
+
+```lasso
+	with row in #ds->rows(::mytype) do { // mytype inherits activerow
 	    #row->isa(::activerow) // true
 	}
 ```
 
 This allows you to work with your own type definitions in an OOP fashion with minimal overhead and is one of the key strengths of the Datasource suite of tools.
 
-The activerow type can be created with the following creators:
+The `activerow` type can be created with the following creators:
 
 ####-> oncreate(row::ds_row)
 ####-> oncreate(keyvalue,::database.table)
 ####-> oncreate(keyvalue,ds::ds)
 
-Alternatively, the subtype should provide either the database name or ds definition via .database 
+Alternatively, the subtype should provide either the database name or `ds` definition via .database 
 and .ds respectively. When using either approach you can also specify the table with .table
 
 ```lasso
@@ -41,7 +49,7 @@ When .table is blank activerow will use the types name suffixed with "s" as the 
 
 ##Accessing row data — activerow
 
-Data can be accessed in the same fashion as ds_row with the added benefit of being able leverage your own methods defined in your types. This allows you to format the data in a particular way or create another accessor for the data.
+Data can be accessed in the same fashion as `ds_row` with the added benefit of being able leverage your own methods defined in your types. This allows you to format the data in a particular way or create another accessor for the data.
 
 (column::tag), find(column::tag), find(column::string)
 Return the value of the specified column:
