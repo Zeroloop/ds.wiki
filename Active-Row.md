@@ -45,7 +45,7 @@ Or:
 	}
 ```
 
-When .table is blank activerow will use the types name suffixed with "s" as the table — you can change this with the following code:
+When `.table` is blank activerow will use the types name suffixed with "s" as the table — you can change this with the following code:
 
 ```lasso
 define activerow_pluralise_tables => false
