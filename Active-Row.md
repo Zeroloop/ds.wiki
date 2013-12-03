@@ -86,7 +86,8 @@ Bringing it all together:
 ####-> updatedata
 `-> updatedata(data::trait_foreachpair)`  
 `-> updatedata(p::pair,...)`  
-Update internal data only — does not write to data source.
+
+Updates internal data only — does not write to data source.
 
 ```lasso
 #activerow->updatedata(map('price' = 9.95, 'qty' = 3))
@@ -118,7 +119,7 @@ Updates internal data and writes specified value to the data source.
 ```
 
 ####-> set 
-`-> set(column = value)`  
+`-> set(p::pair)`  
 `-> set(column::tag) = value`  
 `-> set(column::string) = value`  
  
