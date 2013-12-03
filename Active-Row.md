@@ -146,13 +146,13 @@ Clears row data and deletes the row from the data source.
 ####-> revert
 Reverts unsaved changes.
 
-Other activerow methods
+### Other activerow methods
 
 ####-> isnew
 Returns true if new.
 
 ####-> asnew 
-Returns copy of type with a null key value (considered new).
+Returns copy of the `activerow` with a null key value (considered new).
 
 ##Changing activerow behavior
 
