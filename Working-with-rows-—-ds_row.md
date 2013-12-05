@@ -46,6 +46,9 @@ Return the rows key columns and values (useful if multiple key columns)
 
 The below methods can be used to modify the `ds_row` internal data. None of these methods affect the data source, although it is useful to be able work with a row as if it was a map or similar.
 
+####-> (column::tag) = value, (column::string) = value 
+Updates internal data and writes specified value to the data source.
+
 ####-> find(column) = value, get(column) = value
 Set the specified column
 
@@ -64,9 +67,6 @@ The ds_row type provides a number of methods that directly modify the row at the
 
 ####-> update(data::trait_foreach), update(p::pair,...)
 Updates internal data and writes modified values to the data source.
-
-####-> (column::tag) = value, (column::string) = value 
-Updates internal data and writes specified value to the data source.
 
 ####-> set(column = value), set(column::tag) = value, set(column::string) = value 
 Updates internal data and writes specified value to the data source.
