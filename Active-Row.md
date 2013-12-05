@@ -87,6 +87,14 @@ Bringing it all together:
 
 ##Modifying row data — activerow
 
+####(column::tag) = value, (column::string) = value 
+Updates internal data — does not write to data source.
+
+```lasso
+#activerow(::mycol) = 'Value'
+#activerow('mycol') = 'Value'
+```
+
 ####-> updatedata
 `-> updatedata(data::trait_foreachpair)`  
 `-> updatedata(p::pair,...)`  
@@ -113,13 +121,6 @@ Updates internal data and writes to data source.
         'qty' = 3
     )
 )
-```
-####(column::tag) = value, (column::string) = value 
-Updates internal data and writes specified value to the data source.
-
-```lasso
-#activerow(::mycol) = 'Value'
-#activerow('mycol') = 'Value'
 ```
 
 ####-> set 
