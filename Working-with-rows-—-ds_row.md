@@ -71,7 +71,7 @@ Updates internal data and writes modified values to the data source.
 ####-> set(column = value), set(column::tag) = value, set(column::string) = value 
 Updates internal data and writes specified value to the data source.
 
-####-> save
+####-> update
 Write any modified values to the data source.
 
 ####-> delete
