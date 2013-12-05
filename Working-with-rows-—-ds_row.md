@@ -68,11 +68,11 @@ The ds_row type provides a number of methods that directly modify the row at the
 ####-> update(data::trait_foreach), update(p::pair,...)
 Updates internal data and writes modified values to the data source.
 
-####-> set(column = value), set(column::tag) = value, set(column::string) = value 
-Updates internal data and writes specified value to the data source.
-
 ####-> update
 Write any modified values to the data source.
+
+####-> set(column = value), set(column::tag) = value, set(column::string) = value 
+Updates internal data and writes specified value to the data source.
 
 ####-> delete
 Delete the row from the data source.
