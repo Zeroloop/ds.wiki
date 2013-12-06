@@ -78,7 +78,7 @@ in an OOP fashion.
 	define products => ds(::store.products)->where('status = 1')->as(::product)
 
 	// Work with live products
-	with product in products do {
+	with product in products->rows do {
 		#product // ::product type where status = 1
 	}
 
