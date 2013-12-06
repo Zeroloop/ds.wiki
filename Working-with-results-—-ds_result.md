@@ -33,7 +33,7 @@ Accessing result set rows
 Returns staticarray containing the ds_rows returned by the data source.
 
 ####-> rows(astype::tag)::staticarray
-Returns staticarray containing the specified type created with each ds_row — this is a really fast efficient approach to OOP (the overhead is minimal).
+Returns staticarray containing the specified type created with each `ds_row` — this is a really fast efficient approach to OOP (the overhead is minimal). Any type that supports `->oncreate(p::ds_row)` can be returned in this way. 
 
 ```lasso
 with product in result->rows(::product) do {
@@ -41,7 +41,7 @@ with product in result->rows(::product) do {
 }
 ```
 
-In the above example each row will be encapsulated by the product type — a custom type which inherits activerow. This is achieved by specifying activerow as the parent of the product type. From there you can modify and extend the product type as required. 
+In the above example each row will be encapsulated by the product type — a custom type which inherits `activerow`. This is achieved by specifying `activerow` as the parent of the `product` type. From there you can modify and extend the product type as required. 
 
 ### Working with multiple result sets
 
