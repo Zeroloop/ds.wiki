@@ -13,17 +13,17 @@ The select_statement constructor allows you compose SELECT SQL statements. It ca
 define products = ds(::store.products)->where('status =1')
 
 // Work with products (retrieved from data source)
-with row in products do {
+with row in products->rows do {
     #row // 200 rows with status of 1
 }
 
 // Work with sub set of products (subset retrieved from data source)
-with row in products->where('brand'='lasso') do {
+with row in products->where('brand'='lasso')->rows do {
    #row // 10 rows matching Lasso and status = 1
 }
 
 // Work with products again (retrieved from data source)
-with row in products do {
+with row in products->rows do {
     #row // 200 rows with status of 1
 }
 ```
