@@ -201,7 +201,7 @@ When ->insertevery is specified, the insert statement will automatically be invo
 	#insert->insertevery(50)
 
 	with item in #newproducts do {
-		#insert->addtrow(#item->get(1),#item->get(2))
+		#insert->addrow(#item->get(1),#item->get(2))
 	}
 	#insert->do
 ```
