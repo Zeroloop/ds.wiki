@@ -130,6 +130,15 @@ Or like this:
 
 Alternatively the various search methods often allow for a maxrows parameter.
 
+###  Global settings
+
+Datasource supports global settings, you can override them with the below definitions.
+
+```lasso
+	define ds_default_silent => false
+	define ds_default_maxrows => 50
+```
+
 ###  Searching the data source
 
 The following methods invoke the data source and stores the results internally within Datasource. They also return a self reference allowing chainability and convenient querying of the `ds` type.
