@@ -56,6 +56,13 @@ Or:
 	local(product) = activerow(::store.product,::uuid = #uuid)
 ```
 
+Or:
+
+```lasso
+	local(product) = activerow(product_ds,::uuid = #uuid)
+```
+
+
 ####Using oncreate within your own types
 
 Within your own types you can also leverage the oncreate methods:
