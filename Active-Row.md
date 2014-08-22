@@ -63,7 +63,7 @@ Or:
 ```
 
 
-####Using oncreate within your own types
+####Using `oncreate` within your own types
 
 Within your own types you can also leverage the oncreate methods:
 
@@ -83,7 +83,7 @@ Or:
 	}
 ```
 
-Or:
+Or using a `ds` definition:
 
 ```lasso
 	define product => type {
