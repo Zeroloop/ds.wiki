@@ -18,11 +18,17 @@ Or:
 
 This allows you to work with your own type definitions in an OOP fashion with minimal overhead and is one of the key strengths of the Datasource suite of tools.
 
+##Creators
+
 The `activerow` type can be created with the following creators:
 
+`-> oncreate(keyvalue::integer)`  
+`-> oncreate(keyvalue::string)`  
+`-> oncreate(keyvalues::pair,...morepairs)`  
+
 `-> oncreate(row::ds_row)`  
-`-> oncreate(keyvalue,::database.table)`  
-`-> oncreate(keyvalue,ds::ds)`  
+`-> oncreate(database.table::tag,...optionalkey/s)`  
+`-> oncreate(ds::ds,...optionalkey/s)`  
 
 Alternatively, the subtype should provide either the database name or `ds` definition via `.database` 
 and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
