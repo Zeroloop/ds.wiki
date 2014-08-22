@@ -38,9 +38,9 @@ The `activerow` type can be created with the following creators:
 `-> oncreate(keyvalue::string)`  
 `-> oncreate(keyvalues::pair,...morepairs)`  
 
-`-> oncreate(row::ds_row)`  
 `-> oncreate(database.table::tag,...optionalkeys)`  
 `-> oncreate(ds::ds,...optionalkeys)`  
+`-> oncreate(row::ds_row)`  
 
 Alternatively, the subtype should provide either the database name or `ds` definition via `.database` 
 and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
