@@ -68,7 +68,7 @@ When `.table` is blank activerow will use the types name suffixed with "s" as th
 define activerow_pluralise_tables => false
 ```
 
-Alternatively you can specific the database and table like so:
+Alternatively you can specific the database and table with the `..oncreate` methods like so:
 
 ```lasso
 	define product => type {
@@ -92,6 +92,15 @@ Or:
 	define product => type {
 	   parent activerow
 	   public oncreate(mpn::string) => ..oncreate(product_ds,::mpn = #mpn)
+	}
+```
+
+And finally a complete catch all:
+
+```lasso
+	define product => type {
+	   parent activerow
+	   public oncreate(...) => ..oncreate(:#rest)
 	}
 ```
 
