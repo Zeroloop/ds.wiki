@@ -1,4 +1,4 @@
-`activerow` is a hybrid implementation of the Active Record design pattern. Unlike `ds_row` which typically represents an existing row, `activerow` may not yet exist as a row in the data source. It can either be used stand alone or ad the parent parent type for your own types and expands on the functionality of `ds_row`. 
+`activerow` is a hybrid implementation of the Active Record design pattern. Unlike `ds_row` which typically represents an existing row, `activerow` may not yet exist as a row in the data source. It can either be used stand alone or as the parent for your own types — it expands on the functionality of `ds_row`. 
 
 Rows returned from `ds` can be cast as `activerow` types (or other types based on it) like so:
 
@@ -18,7 +18,7 @@ Or:
 
 This allows you to work with your own type definitions in an OOP fashion with minimal overhead and is one of the key strengths of the Datasource suite of tools.
 
-You can also create new rows and objects like so:
+You can also create a new rows / object like so:
 
 ```lasso
 	local(product) = activerow(::store.product)
@@ -34,16 +34,15 @@ You can also create new rows and objects like so:
 
 The `activerow` type can be created with the following creators:
 
-`-> oncreate(keyvalue::integer)`  
-`-> oncreate(keyvalue::string)`  
-`-> oncreate(keyvalues::pair,...morepairs)`  
-
 `-> oncreate(database.table::tag,...optionalkeys)`  
 `-> oncreate(ds::ds,...optionalkeys)`  
 `-> oncreate(row::ds_row)`  
 
+`-> oncreate(keyvalue::integer)`  
+`-> oncreate(keyvalue::string)`  
+`-> oncreate(keyvalues::pair,...morepairs)`  
 
-####Configuration via Oncreate
+####Configuration via `oncreate`
 
 Alternatively you can specific the database and table with the `oncreate` methods like so:
 
@@ -97,8 +96,7 @@ And finally a complete catch all:
 
 ####Configuration via Data Members & Methods
 
-If you prefer you can configure you sub-types by providing either the database name or `ds` definition via `.database` 
-and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
+If you prefer you can configure you sub-types by providing either the database name or `ds` definition via `.database` and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
 
 ```lasso
 	define product => type {
