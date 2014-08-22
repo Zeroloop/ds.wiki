@@ -1,4 +1,4 @@
-`activerow` is a hybrid implementation of the Active Record design pattern. Unlike `ds_row` which typically represents an existing row, `activerow` may not yet exist as a row in the data source. It is designed to be the parent type for your own types and expands on the functionality of `ds_row`. 
+`activerow` is a hybrid implementation of the Active Record design pattern. Unlike `ds_row` which typically represents an existing row, `activerow` may not yet exist as a row in the data source. It can either be used stand alone or ad the parent parent type for your own types and expands on the functionality of `ds_row`. 
 
 Rows returned from `ds` can be cast as `activerow` types (or other types based on it) like so:
 
@@ -42,36 +42,24 @@ The `activerow` type can be created with the following creators:
 `-> oncreate(ds::ds,...optionalkeys)`  
 `-> oncreate(row::ds_row)`  
 
-####Configuration via Data Members & Methods
 
-The subtype should provide either the database name or `ds` definition via `.database` 
-and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
+####Configuration via Oncreate
+
+Alternatively you can specific the database and table with the `oncreate` methods like so:
 
 ```lasso
-	define product => type {
-	   parent activerow
-	   public ds => ds(::store.product)
-	}
+	local(product) = activerow(::store.product,#id)
 ```
+
 Or:
 
 ```lasso
-	define product => type {
-	    parent activerow
-	    data
-		public database = 'store',
-		public table = 'products'
-	}
+	local(product) = activerow(::store.product,::uuid = #uuid)
 ```
 
-When `.table` is blank activerow will use the types name suffixed with "s" as the table — you can change this with the following code:
+####Using oncreate within your own types
 
-```lasso
-define activerow_pluralise_tables => false
-```
-####Configuration via Oncreate
-
-Alternatively you can specific the database and table with the `..oncreate` methods like so:
+Within your own types you can also leverage the oncreate methods:
 
 ```lasso
 	define product => type {
@@ -105,6 +93,34 @@ And finally a complete catch all:
 	   parent activerow
 	   public oncreate(...) => ..oncreate(:#rest)
 	}
+```
+
+####Configuration via Data Members & Methods
+
+If you prefer you can configure you sub-types by providing either the database name or `ds` definition via `.database` 
+and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
+
+```lasso
+	define product => type {
+	   parent activerow
+	   public ds => ds(::store.product)
+	}
+```
+Or:
+
+```lasso
+	define product => type {
+	    parent activerow
+	    data
+		public database = 'store',
+		public table = 'products'
+	}
+```
+
+When `.table` is blank activerow will use the types name suffixed with "s" as the table — you can change this with the following code:
+
+```lasso
+define activerow_pluralise_tables => false
 ```
 
 ##Accessing row data — activerow
