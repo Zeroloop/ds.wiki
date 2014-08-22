@@ -44,6 +44,15 @@ Or:
 
 ```lasso
 	define product => type {
+	   parent activerow
+	   public oncreate(id::integer=0) => ..oncreate(::store.product,#id)
+	}
+```
+
+Or:
+
+```lasso
+	define product => type {
 	    parent activerow
 	    data
 		public database = 'store',
