@@ -79,7 +79,7 @@ Or:
 ```lasso
 	define product => type {
 	   parent activerow
-	   public oncreate(partcode::string) => ..oncreate(product_ds,::partcode = #partcode)
+	   public oncreate(mpn::string) => ..oncreate(product_ds,::mpn = #mpn)
 	}
 ```
 
