@@ -42,7 +42,9 @@ The `activerow` type can be created with the following creators:
 `-> oncreate(ds::ds,...optionalkeys)`  
 `-> oncreate(row::ds_row)`  
 
-Alternatively, the subtype should provide either the database name or `ds` definition via `.database` 
+####Configuration via Data Members & Methods
+
+The subtype should provide either the database name or `ds` definition via `.database` 
 and `.ds` respectively. When using either approach you can also specify the table with `.table` — by default a pluralised version of your type will be used for the table name.
 
 ```lasso
@@ -67,6 +69,7 @@ When `.table` is blank activerow will use the types name suffixed with "s" as th
 ```lasso
 define activerow_pluralise_tables => false
 ```
+####Configuration via Oncreate
 
 Alternatively you can specific the database and table with the `..oncreate` methods like so:
 
