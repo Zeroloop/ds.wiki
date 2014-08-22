@@ -39,16 +39,6 @@ and `.ds` respectively. When using either approach you can also specify the tabl
 	   public ds => ds(::store.product)
 	}
 ```
-
-Or:
-
-```lasso
-	define product => type {
-	   parent activerow
-	   public oncreate(id::integer=0) => ..oncreate(::store.product,#id)
-	}
-```
-
 Or:
 
 ```lasso
@@ -64,6 +54,33 @@ When `.table` is blank activerow will use the types name suffixed with "s" as th
 
 ```lasso
 define activerow_pluralise_tables => false
+```
+
+Alternatively you can specific the database and table like so:
+
+```lasso
+	define product => type {
+	   parent activerow
+	   public oncreate(id::integer=0) => ..oncreate(::store.product,#id)
+	}
+```
+
+Or:
+
+```lasso
+	define product => type {
+	   parent activerow
+	   public oncreate(...keys) => ..oncreate(::store.product,#keys)
+	}
+```
+
+Or:
+
+```lasso
+	define product => type {
+	   parent activerow
+	   public oncreate(...keys) => ..oncreate(store_ds->table(::product),#keys)
+	}
 ```
 
 ##Accessing row data — activerow
