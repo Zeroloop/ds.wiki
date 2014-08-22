@@ -18,7 +18,7 @@ Or:
 
 This allows you to work with your own type definitions in an OOP fashion with minimal overhead and is one of the key strengths of the Datasource suite of tools.
 
-You can also create a new rows / object like so:
+You can also create a new row / object like so:
 
 ```lasso
 	local(product) = activerow(::store.product)
