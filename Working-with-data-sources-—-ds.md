@@ -232,6 +232,22 @@ Return the first (and typically only) row matching the supplied key value:
 	)
 ```
 
+###  Get single row matching multiple key values
+
+Return the first (and typically only) row matching the supplied key values:
+
+` -> getrow(keyvalue::integer,...)::ds_row or ::void`  
+` -> getrow(keyvalue::string,...)::ds_row or ::void`  
+` -> getrow(keyvalue::pair,...)::ds_row or ::void`  
+
+```lasso
+	// Get one row where keycolumn uuid matchings 
+	local(row) = store_ds->getrow(
+	    'keya' = '8df6cff4-34f5'
+	    'keyb' = 'abe0e960cee0'
+	)
+```
+
 ###  Get multiple rows matching multiple key values
 
 You can retrieve multiple rows matching the supplied key values. A staticarray is returned containing any matched rows. If it is empty no rows were matched.
