@@ -241,7 +241,7 @@ Return the first (and typically only) row matching the supplied key values:
 ` -> getrow(keyvalue::pair,...)::ds_row or ::void`  
 
 ```lasso
-	// Get one row where keycolumn uuid matchings 
+	// Get one row using multiple keycolumns 
 	local(row) = store_ds->getrow(
 	    'keya' = '8df6cff4-34f5'
 	    'keyb' = 'abe0e960cee0'
