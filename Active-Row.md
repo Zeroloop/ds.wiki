@@ -138,6 +138,15 @@ When `.table` is blank activerow will use the types name suffixed with "s" as th
 define activerow_pluralise_tables => false
 ```
 
+
+##Loading row data — activerow
+
+Data can be also be loaded into an activerow object by using the `->getrow` method. This method retrieves row data from the datasource and returns a reference tho the `activerow`.
+
+```lasso
+	local(product) = activerow(::store.product)->getrow(::id = 123)
+```
+
 ##Accessing row data — activerow
 
 Data can be accessed in the same fashion as `ds_row` with the added benefit of being able leverage your own methods defined in your types. This allows you to format the data in a particular way or create another accessor for the data.
