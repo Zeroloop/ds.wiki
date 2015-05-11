@@ -34,7 +34,7 @@ Finally you can specify a `memberstream` when returning rows — although you wi
 
 ```lasso
 	with product in result->rows(\product) do {
-		#product->isa(::product) // true
+		#product->isa(::activerow) // true
 	}
 ```
 
