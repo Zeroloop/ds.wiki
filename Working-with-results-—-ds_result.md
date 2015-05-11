@@ -41,7 +41,18 @@ with product in result->rows(::product) do {
 }
 ```
 
+
 In the above example each row will be encapsulated by the product type — a custom type which inherits `activerow`. This is achieved by specifying `activerow` as the parent of the `product` type. From there you can modify and extend the product type as required. 
+
+
+####-> rows(invokewith::memberstream)::staticarray
+The supplied `memberstream` will be invoked for each `ds_row` with the `ds_row` as the parameter, the results will be returned in a `staticarray`. 
+
+```lasso
+with product in result->rows(\product) do {
+   #product->isa(::product) // true
+}
+```
 
 ### Working with multiple result sets
 
