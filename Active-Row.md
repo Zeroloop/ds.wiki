@@ -30,6 +30,14 @@ You can also create a new row / object like so:
 	)
 ```
 
+Finally you can specify a `memberstream` when returning rows — although you will need to specify an `->oncreate` method that accepts `ds_row` as the first parameter:
+
+```lasso
+	with product in result->rows(\product) do {
+		#product->isa(::product) // true
+	}
+```
+
 ##Creators
 
 The `activerow` type can be created with the following creators:
@@ -41,6 +49,8 @@ The `activerow` type can be created with the following creators:
 `-> oncreate(keyvalue::integer)`  
 `-> oncreate(keyvalue::string)`  
 `-> oncreate(keyvalues::pair,...morepairs)`  
+
+
 
 ####Configuration via `oncreate`
 
