@@ -56,6 +56,7 @@ Methods that invoke the Data source
 ####-> do
 ####-> rows
 ####-> rows(astype::tag)
+####-> rows(invokewith::memberstream)
 ####-> asstring (if tied to a datasource)
 ####-> invoke
 
