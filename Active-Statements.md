@@ -45,7 +45,7 @@ All of these methods will invoke the data source if supplied a given block.
 #### -> where
 #### -> group
 #### -> having
-#### -> order
+#### -> orderby
 #### -> limit
 
 #### -> update
